@@ -1,0 +1,16 @@
+ID;Type de données;Classification;Localisation logique;Localisation physique principale;Secours;Chiffrement prévu;Point de vigilance
+D01;Déclarations fiscales;C4;Amazon RDS;Paris France;Francfort Allemagne;KMS;Confidentialité fiscale
+D02;Identités des citoyens;C4;Amazon RDS;Paris France;Francfort Allemagne;KMS;RGPD et accès privilégiés
+D03;Transactions financières;C4;Amazon RDS;Paris France;Francfort Allemagne;KMS;Intégrité transactionnelle
+D04;Documents justificatifs;C4;Amazon S3;Paris France;Francfort Allemagne;SSE-KMS;Contrôle des accès
+D05;Dossiers RH;C3;Amazon RDS et S3;Paris France;Francfort Allemagne;KMS;Protection des données personnelles
+D06;Archives administratives;C4;Amazon S3;Paris France;Francfort Allemagne;SSE-KMS;Conservation et suppression
+D07;Identités techniques;C4;AWS IAM;Service global;Non applicable;Protection des identités;Localisation exacte à confirmer
+D08;Clés cryptographiques;C4;AWS KMS;Paris France;Clés distinctes à Francfort;HSM gérés par AWS;Maîtrise des clés
+D09;Secrets techniques;C4;Secrets Manager;Paris France;Réplication à vérifier;KMS;Rotation des secrets
+D10;Journaux de sécurité;C4;CloudTrail et CloudWatch;Paris France pour le stockage configuré;À confirmer;KMS;Accès et rétention
+D11;Sauvegardes;C4;AWS Backup Vault;Paris France;Francfort Allemagne;KMS;Localisation des copies
+D12;Statistiques agrégées;C2;Amazon S3 et reporting;Paris France hypothèse;À confirmer;KMS;Vérifier anonymisation
+D13;Rapports internes;C3;Athena et QuickSight;À confirmer selon configuration;À confirmer;Chiffrement à vérifier;Services et métadonnées
+D14;Tickets de support;C3/C4;AWS Support;À confirmer;À confirmer;TLS en transit;Accès fournisseur
+D15;Configurations techniques;C3;EC2 ECS et stockage;Paris France;Francfort Allemagne;KMS;Exposition des configurations

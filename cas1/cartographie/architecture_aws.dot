@@ -1,0 +1,137 @@
+digraph AWS {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.4,
+        nodesep=0.5,
+        ranksep=0.7,
+        fontname="Arial",
+        label="Administration fiscale - Architecture AWS existante\nModèle fictif - Avant migration",
+        labelloc=t,
+        fontsize=22
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#E8F1FA",
+        color="#345678",
+        fontname="Arial",
+        fontsize=11,
+        margin=0.18
+    ];
+
+    edge [
+        color="#526779",
+        fontname="Arial",
+        fontsize=10
+    ];
+
+    citoyens [label="Citoyens"];
+    agents [label="Agents administratifs"];
+    admins [label="Administrateurs SI"];
+    banques [label="Partenaires bancaires"];
+    support [
+        label="Support AWS\nLocalisation des accès à vérifier",
+        fillcolor="#FCE8E6"
+    ];
+
+    subgraph cluster_global {
+        label="Services AWS globaux";
+        color="#9CA3AF";
+        style=rounded;
+
+        dns [label="Route 53\nDNS"];
+        iam [label="IAM\nIdentités et permissions"];
+    }
+
+    subgraph cluster_paris {
+        label="AWS Paris - eu-west-3\nProduction principale";
+        color="#2563EB";
+        penwidth=2;
+        style=rounded;
+
+        waf [label="AWS WAF\nProtection Web"];
+        alb [label="Application Load Balancer"];
+
+        subgraph cluster_vpc {
+            label="VPC - Réseau privé";
+            color="#60A5FA";
+            style=rounded;
+
+            apps [
+                label="EC2 / ECS\nApplications métiers",
+                fillcolor="#DBEAFE"
+            ];
+
+            rds [
+                label="Amazon RDS\nBases fiscales et citoyens",
+                fillcolor="#FDE68A"
+            ];
+        }
+
+        s3 [
+            label="Amazon S3\nDocuments et archives",
+            fillcolor="#FDE68A"
+        ];
+
+        kms [
+            label="KMS / Secrets Manager\nClés et secrets",
+            fillcolor="#DCFCE7"
+        ];
+
+        logs [
+            label="CloudTrail / CloudWatch\nAudit et supervision",
+            fillcolor="#DCFCE7"
+        ];
+
+        backup [
+            label="AWS Backup\nCoffre de sauvegarde",
+            fillcolor="#F3E8FF"
+        ];
+    }
+
+    subgraph cluster_francfort {
+        label="AWS Francfort - eu-central-1\nSite de secours";
+        color="#7C3AED";
+        style=rounded;
+
+        dr [
+            label="Copies de sauvegarde\nInfrastructure de reprise",
+            fillcolor="#F3E8FF"
+        ];
+    }
+
+    citoyens -> dns [label="DNS"];
+    agents -> dns [label="DNS"];
+    citoyens -> alb [label="HTTPS"];
+    agents -> alb [label="HTTPS"];
+
+    waf -> alb [label="Protection", style=dashed];
+    alb -> apps [label="HTTPS"];
+    apps -> rds [label="SQL / TLS"];
+    apps -> s3 [label="API / TLS"];
+    apps -> kms [label="API"];
+    apps -> banques [label="HTTPS"];
+
+    admins -> iam [label="MFA"];
+    iam -> apps [label="Autorisations", style=dashed];
+
+    apps -> logs [label="Journaux"];
+    iam -> logs [label="Événements"];
+
+    rds -> backup;
+    s3 -> backup;
+
+    backup -> dr [
+        label="Copie interrégionale",
+        color="#7C3AED",
+        penwidth=2
+    ];
+
+    support -> admins [
+        label="Tickets / assistance",
+        style=dashed,
+        color="#DC2626"
+    ];
+}

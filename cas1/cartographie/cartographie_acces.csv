@@ -1,0 +1,12 @@
+ID;Acteur;Ressources accessibles;Type accès;Protection prévue;Risque principal;Mesure complémentaire
+AC01;Citoyens;Dossiers personnels;Utilisateur;HTTPS et authentification;Usurpation identité;MFA et contrôle des autorisations
+AC02;Agents administratifs;Dossiers autorisés;Métier;SSO et RBAC;Accès excessif;Revue des habilitations
+AC03;Administrateurs cloud;Infrastructure AWS;Privilégié;IAM et MFA;Compromission administrateur;Accès temporaires et moindre privilège
+AC04;Administrateurs bases de données;Amazon RDS;Privilégié;TLS et comptes nominatifs;Extraction massive;Journalisation des requêtes
+AC05;Applications;RDS S3 et KMS;Identité technique;Rôles IAM;Permissions excessives;Rotation et revue des rôles
+AC06;Équipe SOC;Journaux de sécurité;Supervision;Lecture seule;Divulgation des logs;Restriction des exports
+AC07;Équipe sauvegarde;AWS Backup;Opérationnel;Rôles dédiés;Suppression des sauvegardes;Immutabilité et séparation des droits
+AC08;Support AWS;Tickets et diagnostics;Assistance conditionnelle;Procédure de support;Accès potentiel aux informations sensibles;Minimisation et audit contractuel
+AC09;Sous-traitants AWS;Selon service et contrat;Conditionnel;Garanties contractuelles à vérifier;Chaîne de sous-traitance;Revue des sous-traitants
+AC10;Partenaires bancaires;Données de transaction;API externe;TLS et authentification;Divulgation externe;Contrats et limitation des données
+AC11;Autorités publiques;Selon demande légale applicable;Juridique conditionnel;Procédures légales;Extraterritorialité;Analyse juridique et maîtrise cryptographique

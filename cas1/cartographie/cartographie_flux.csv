@@ -1,0 +1,16 @@
+ID;Source;Destination;Données;Protocole;Classification;Localisation source;Localisation destination;Protection prévue;Risque principal
+FL01;Citoyens;Route 53;Requêtes DNS;DNS;C2;Internet;Service global;DNSSEC si configuré;Exposition des métadonnées
+FL02;Citoyens;ALB et WAF;Déclarations et sessions;HTTPS;C4;Internet;Paris FR;TLS et WAF;Interception ou attaque Web
+FL03;Agents;ALB et WAF;Dossiers administratifs;HTTPS;C4;Postes agents;Paris FR;TLS et MFA;Compte compromis
+FL04;Applications;Amazon RDS;Données fiscales et citoyens;SQL TLS;C4;Paris FR;Paris FR;TLS et contrôle réseau;Fuite de données
+FL05;Applications;Amazon S3;Documents et archives;HTTPS;C4;Paris FR;Paris FR;Chiffrement KMS et IAM;Stockage public
+FL06;Applications;AWS KMS;Opérations cryptographiques;HTTPS;C4;Paris FR;Paris FR;Politiques de clés;Usage abusif des clés
+FL07;Applications;Secrets Manager;Secrets techniques;HTTPS;C4;Paris FR;Paris FR;IAM et rotation;Vol de secrets
+FL08;Administrateurs;IAM et API AWS;Identités et actions privilégiées;HTTPS;C4;France hypothèse;Services globaux et régionaux;MFA et RBAC;Compte administrateur compromis
+FL09;Ressources AWS;CloudTrail et CloudWatch;Journaux et événements;API HTTPS;C4;AWS;Paris FR pour les destinations configurées;Chiffrement et accès restreint;Fuite ou suppression de logs
+FL10;RDS et S3;AWS Backup;Copies de données;Service AWS;C4;Paris FR;Paris FR;Chiffrement;Sauvegarde inaccessible
+FL11;AWS Backup;Coffre de secours;Sauvegardes;Service AWS;C4;Paris FR;Francfort DE;Chiffrement avec clé de destination;Perte de maîtrise des copies
+FL12;Applications de paiement;Partenaires bancaires;Transactions financières;HTTPS;C4;Paris FR;Localisation à confirmer;TLS et authentification;Transfert externe non maîtrisé
+FL13;Administrateurs;Support AWS;Tickets et diagnostics;HTTPS;C3/C4;France hypothèse;Localisation à vérifier;Minimisation des données;Accès extraterritorial potentiel
+FL14;Applications;Services de reporting;Rapports et statistiques;HTTPS;C2/C3/C4;Paris FR;Localisation à vérifier par service;IAM et chiffrement;Divulgation de données
+FL15;Site de secours;Infrastructure de reprise;Données restaurées;Service AWS;C4;Francfort DE;Francfort DE;Contrôles de restauration;Échec du PRA
