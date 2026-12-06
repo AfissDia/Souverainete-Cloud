@@ -1,4 +1,4 @@
-ID;Document;Référence;Sujet;Constat documentaire initial;Risque associé;Recommandation;Statut
+﻿ID;Document;Référence;Sujet;Constat documentaire initial;Risque associé;Recommandation;Statut
 AUD01;AWS Customer Agreement;1.3;Sécurité;Engagement de protection du contenu;R06;Vérifier les preuves et responsabilités;Pré-analyse
 AUD02;AWS Customer Agreement;1.4;Localisation;Choix des régions avec exceptions légales;R01 R02;Analyser les exceptions et transferts;Pré-analyse
 AUD03;AWS Customer Agreement;1.4;Accès gouvernementaux;Communication possible selon obligation légale;R01;Évaluer le risque extraterritorial;Pré-analyse
@@ -12,6 +12,12 @@ AUD10;AWS GDPR DPA;À confirmer;Sous-traitance;Chaîne de sous-traitance à exam
 AUD11;AWS GDPR DPA;À confirmer;Violation de données;Modalités de notification à vérifier;R16;Formaliser une procédure incident;À vérifier
 AUD12;AWS GDPR DPA;À confirmer;Droits d'audit;Modalités et preuves à examiner;R06;Collecter les rapports de conformité;À vérifier
 AUD13;AWS GDPR DPA;À confirmer;Transferts internationaux;Garanties et mécanismes de transfert à examiner;R02;Réaliser une TIA si nécessaire;À vérifier
-AUD14;AWS Supplementary DPA;À confirmer;Demandes gouvernementales;Garanties complémentaires à examiner;R01 R15;Vérifier notification et contestation;À vérifier
+AUD14;AWS Supplementary DPA;1.1;Demandes gouvernementales;Efforts raisonnables pour rediriger la demande vers le client;R01 R15;Formaliser une procédure de réponse aux demandes;Clause vérifiée
 AUD15;AWS GDPR DPA;À confirmer;Suppression des données;Conditions de restitution et suppression à examiner;R03;Exiger des preuves de suppression;À vérifier
 AUD16;AWS SLA;Selon service;Disponibilité;Engagements propres à chaque service;R04 R10;Comparer aux exigences métiers;À vérifier
+AUD17;AWS Supplementary DPA;1.2(a);Notification;Notification rapide si légalement autorisée;R01;Prévoir une procédure de notification au DPO;Clause vérifiée
+AUD18;AWS Supplementary DPA;1.2(b);Contestation;Contestation des demandes excessives ou inappropriées;R01;Maintenir une analyse juridique des risques;Clause vérifiée
+AUD19;AWS Supplementary DPA;1.3;Minimisation de la divulgation;Communication limitée aux données nécessaires;R01 R02;Renforcer le chiffrement et la maîtrise des clés;Clause vérifiée
+AUD20;AWS Supplementary DPA;2;Droits des personnes;Maintien des droits prévus par la réglementation applicable;R02;Documenter les procédures relatives aux droits RGPD;Clause vérifiée
+AUD21;AWS Supplementary DPA;3;Évolution législative;Notification des changements législatifs défavorables concernés;R01 R03;Prévoir suspension des transferts ou résiliation;Clause vérifiée
+AUD22;AWS Supplementary DPA;4;Hiérarchie contractuelle;Primauté de l'addendum en cas de conflit avec le DPA;R15;Analyser conjointement les documents contractuels;Clause vérifiée
