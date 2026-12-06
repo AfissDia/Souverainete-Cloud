@@ -1,0 +1,19 @@
+﻿ID;Catégorie;Risque;Vraisemblance brute;Impact brut;Mesures de traitement;Vraisemblance résiduelle cible;Impact résiduel cible;Responsable;Échéance;Score brut;Niveau brut;Score résiduel cible;Niveau résiduel cible
+R04;Disponibilité;Interruption pendant la migration;4;5;Migration progressive et retour arrière testé;1;5;Chef de projet;Chaque vague;20;Critique;5;Modéré
+R06;Technique;Mauvaise configuration cloud;4;5;Durcissement et contrôles automatisés;2;5;RSSI;Avant production;20;Critique;10;Élevé
+R03;Technologique;Dépendance aux services AWS;4;4;Formats ouverts et tests de réversibilité;2;3;Architecte cloud;Avant migration;16;Critique;6;Modéré
+R07;Financier;Dépassement du budget;4;4;Suivi FinOps et réserve budgétaire;2;3;Direction financière;Mensuel;16;Critique;6;Modéré
+R01;Juridique;Exposition extraterritoriale;3;5;Migration vers une offre qualifiée et analyse juridique;1;5;DPO et juridique;Avant bascule;15;Critique;5;Modéré
+R02;Conformité;Transfert international non maîtrisé;3;5;Cartographie TIA et contrôle des régions;1;5;DPO;Avant bascule;15;Critique;5;Modéré
+R05;Intégrité;Perte de données pendant la migration;3;5;Réplication et contrôle d'intégrité;1;5;Équipe DBA;Chaque vague;15;Critique;5;Modéré
+R09;Cyber;Compromission administrateur;3;5;MFA moindre privilège et accès temporaires;2;5;Équipe IAM;Avant bascule;15;Critique;10;Élevé
+R10;Performance;Saturation en période fiscale;3;5;Tests de charge et dimensionnement;1;5;Équipe cloud;Avant production;15;Critique;5;Modéré
+R12;Continuité;Échec de restauration des sauvegardes;3;5;Tests PRA et sauvegardes immuables;1;5;Équipe sauvegarde;Avant bascule;15;Critique;5;Modéré
+R13;Cyber;Exposition publique du stockage;3;5;Blocage des accès publics et audit IAM;1;5;Équipe cloud;Avant production;15;Critique;5;Modéré
+R14;Cryptographie;Compromission des clés;3;5;Séparation des droits et maîtrise des clés;1;5;RSSI;Avant bascule;15;Critique;5;Modéré
+R15;Sous-traitance;Accès fournisseur non maîtrisé;3;5;Encadrement contractuel et traçabilité;1;5;DPO et RSSI;Avant signature;15;Critique;5;Modéré
+R17;Intégrité;Incohérence des transactions financières;3;5;Réplication adaptée et rapprochement bancaire;1;5;Équipe paiement;Vague 5;15;Critique;5;Modéré
+R08;Humain;Manque de compétences cloud cible;4;3;Formation et accompagnement technique;2;3;DSI;Avant migration;12;Élevé;6;Modéré
+R11;Accessibilité;Non-conformité des interfaces RGAA;3;4;Audit accessibilité et correction;1;4;Équipe applicative;Avant recette;12;Élevé;4;Faible
+R16;Supervision;Absence de traçabilité des incidents;3;4;Centralisation et protection des journaux;1;4;Équipe SOC;Avant production;12;Élevé;4;Faible
+R18;Environnement;Surconsommation liée au double hébergement;4;3;Dimensionnement et limitation de la coexistence;2;2;DSI;Fin migration;12;Élevé;4;Faible

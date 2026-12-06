@@ -1,0 +1,19 @@
+ID;Catégorie;Risque;Vraisemblance brute;Impact brut;Mesures de traitement;Vraisemblance résiduelle cible;Impact résiduel cible;Responsable;Échéance
+R01;Juridique;Exposition extraterritoriale;3;5;Migration vers une offre qualifiée et analyse juridique;1;5;DPO et juridique;Avant bascule
+R02;Conformité;Transfert international non maîtrisé;3;5;Cartographie TIA et contrôle des régions;1;5;DPO;Avant bascule
+R03;Technologique;Dépendance aux services AWS;4;4;Formats ouverts et tests de réversibilité;2;3;Architecte cloud;Avant migration
+R04;Disponibilité;Interruption pendant la migration;4;5;Migration progressive et retour arrière testé;1;5;Chef de projet;Chaque vague
+R05;Intégrité;Perte de données pendant la migration;3;5;Réplication et contrôle d'intégrité;1;5;Équipe DBA;Chaque vague
+R06;Technique;Mauvaise configuration cloud;4;5;Durcissement et contrôles automatisés;2;5;RSSI;Avant production
+R07;Financier;Dépassement du budget;4;4;Suivi FinOps et réserve budgétaire;2;3;Direction financière;Mensuel
+R08;Humain;Manque de compétences cloud cible;4;3;Formation et accompagnement technique;2;3;DSI;Avant migration
+R09;Cyber;Compromission administrateur;3;5;MFA moindre privilège et accès temporaires;2;5;Équipe IAM;Avant bascule
+R10;Performance;Saturation en période fiscale;3;5;Tests de charge et dimensionnement;1;5;Équipe cloud;Avant production
+R11;Accessibilité;Non-conformité des interfaces RGAA;3;4;Audit accessibilité et correction;1;4;Équipe applicative;Avant recette
+R12;Continuité;Échec de restauration des sauvegardes;3;5;Tests PRA et sauvegardes immuables;1;5;Équipe sauvegarde;Avant bascule
+R13;Cyber;Exposition publique du stockage;3;5;Blocage des accès publics et audit IAM;1;5;Équipe cloud;Avant production
+R14;Cryptographie;Compromission des clés;3;5;Séparation des droits et maîtrise des clés;1;5;RSSI;Avant bascule
+R15;Sous-traitance;Accès fournisseur non maîtrisé;3;5;Encadrement contractuel et traçabilité;1;5;DPO et RSSI;Avant signature
+R16;Supervision;Absence de traçabilité des incidents;3;4;Centralisation et protection des journaux;1;4;Équipe SOC;Avant production
+R17;Intégrité;Incohérence des transactions financières;3;5;Réplication adaptée et rapprochement bancaire;1;5;Équipe paiement;Vague 5
+R18;Environnement;Surconsommation liée au double hébergement;4;3;Dimensionnement et limitation de la coexistence;2;2;DSI;Fin migration
