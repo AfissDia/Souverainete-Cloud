@@ -1,0 +1,48 @@
+digraph EuroTech {
+    graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.42,
+           ranksep=0.55, splines=ortho, fontname="DejaVu Sans",
+           fontsize=21, labelloc=t,
+           label="EuroTech Corporation - Gouvernance Multi-Cloud\n15 pays | 4 fournisseurs | Architecture logique proposée"];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans",
+          fontsize=11, color="#64748B", fillcolor="#EFF6FF", margin="0.20,0.12"];
+    edge [color="#64748B", penwidth=1.3, arrowsize=0.7];
+
+    direction [label="Direction EuroTech\nDSI / RSSI / DPO", fillcolor="#D1FAE5"];
+    governance [label="Gouvernance centralisée\nPolitiques - Risques - Conformité", fillcolor="#D1FAE5"];
+    direction -> governance;
+
+    subgraph cluster_filiales {
+        label="15 filiales internationales"; fontsize=14; color="#93C5FD"; style=rounded; margin=20;
+        eu [label="Union européenne\n9 pays"];
+        europe [label="Europe hors UE\n2 pays"];
+        america [label="Amérique du Nord\n2 pays"];
+        asia [label="Asie\n2 pays"];
+        {rank=same; eu; europe; america; asia;}
+        eu -> europe -> america -> asia [style=invis, weight=30];
+    }
+    governance -> {eu europe america asia};
+
+    policy [label="Contrôle avant déploiement\nOPA / Rego / Conftest", fillcolor="#EDE9FE", color="#7C3AED"];
+    {eu europe america asia} -> policy;
+    gate [label="Configurations autorisées uniquement\nRègle C4 : périmètre français approuvé", fillcolor="#D1FAE5", color="#15803D"];
+    policy -> gate;
+    reject [label="FAIL : correction\navant déploiement", fillcolor="#FEE2E2", color="#DC2626"];
+    {rank=same; policy; reject;}
+    policy -> reject [color="#DC2626", style=dashed, constraint=false];
+
+    subgraph cluster_cloud {
+        label="4 fournisseurs cloud approuvés"; fontsize=14; color="#60A5FA"; style=rounded; margin=20;
+        aws [label="AWS\nProduction industrielle", fillcolor="#FFEDD5"];
+        azure [label="Microsoft Azure\nClients / Identités", fillcolor="#DBEAFE"];
+        gcp [label="Google Cloud\nAnalytics / IA", fillcolor="#FCE7E7"];
+        temple [label="Cloud Temple - France\nR&D stratégique C4", fillcolor="#D1FAE5", color="#15803D"];
+        {rank=same; aws; azure; gcp; temple;}
+        aws -> azure -> gcp -> temple [style=invis, weight=30];
+    }
+    gate -> {aws azure gcp temple};
+    collect [label="Collecte des journaux et inventaires\nContrôle des configurations en exploitation", fillcolor="#F1F5F9"];
+    {aws azure gcp temple} -> collect;
+    soc [label="SOC / SIEM + audit continu\nDétection - Remédiation - Vérification", fillcolor="#DBEAFE"];
+    dashboard [label="Tableau de bord direction\nKPI - Alertes - Risques", fillcolor="#D1FAE5"];
+    collect -> soc -> dashboard;
+}
