@@ -1,0 +1,11 @@
+ID;Source;Destination;Données;Classification;Protection;Condition
+ET01;Filiales européennes;Applications cloud approuvées;Données clients;C3;TLS et IAM;RGPD et contrats
+ET02;Filiales internationales;Services régionaux;Données de production;C3;TLS et segmentation;Validation locale
+ET03;Filiales;Cloud Temple France;Dossiers R&D;C4;Chiffrement et accès restreints;Validation juridique export
+ET04;Usines;Plateformes AWS approuvées;Télémétrie industrielle;C3;Passerelle IT OT sécurisée;Inventaire et filtrage
+ET05;Applications;Google Cloud;Statistiques agrégées;C2;Chiffrement;Vérifier anonymisation
+ET06;Collaborateurs;Azure;Identités et données RH;C3;MFA et RBAC;Garanties de transfert
+ET07;Quatre fournisseurs;SIEM central européen;Journaux de sécurité;C3;TLS et minimisation;Contrôle des transferts
+ET08;Ressources C4;Sauvegardes en France;Sauvegardes R&D;C4;Chiffrement et immutabilité;Périmètre approuvé
+ET09;Administrateurs;Quatre fournisseurs;Actions privilégiées;C4;MFA et accès temporaires;Journalisation obligatoire
+ET10;Support fournisseurs;Équipes locales;Tickets et diagnostics;C3;Minimisation;Localisation et contrats à vérifier

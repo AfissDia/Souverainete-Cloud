@@ -1,0 +1,13 @@
+{
+  "name": "eurotech-rd-storage",
+  "provider": "cloud-temple",
+  "region": "fr-approved",
+  "classification": "C4",
+  "qualified_scope_verified": true,
+  "encrypted": true,
+  "public_access": false,
+  "admin_mfa": true,
+  "logging": true,
+  "backup": false,
+  "transfer_reviewed": true
+}

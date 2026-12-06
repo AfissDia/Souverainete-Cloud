@@ -1,0 +1,9 @@
+﻿Indicateur;Numérateur;Dénominateur;Cible;Sens;Unité;Valeur;Statut
+Ressources conformes;228;250;95;MIN;%;91.2;ALERTE
+Souveraineté C4;30;30;100;MIN;%;100.0;OK
+Chiffrement;240;250;100;MIN;%;96.0;ALERTE
+MFA administrateurs;48;50;100;MIN;%;96.0;ALERTE
+Journalisation;235;250;100;MIN;%;94.0;ALERTE
+Stockages sensibles publics;2;1;0;MAX;Nombre;2;ALERTE
+Transferts validés;18;20;100;MIN;%;90.0;ALERTE
+Filiales auditées;12;15;100;MIN;%;80.0;ALERTE

@@ -1,0 +1,16 @@
+Code;Pays;Cadre réglementaire;Fournisseur principal proposé;Données locales;Transferts depuis EEE;Destination C4;Validation
+FR;France;RGPD et LIL;Cloud Temple;R&D et clients;Intra EEE;France;À confirmer
+DE;Allemagne;RGPD et BDSG;AWS;Production et clients;Intra EEE;France;À confirmer
+ES;Espagne;RGPD et LOPDGDD;Azure;Clients et RH;Intra EEE;France;À confirmer
+IT;Italie;RGPD et Codice Privacy;AWS;Production;Intra EEE;France;À confirmer
+BE;Belgique;RGPD et loi nationale;Azure;Clients;Intra EEE;France;À confirmer
+NL;Pays-Bas;RGPD et UAVG;Google Cloud;Analytics;Intra EEE;France;À confirmer
+PL;Pologne;RGPD et loi nationale;AWS;Production;Intra EEE;France;À confirmer
+SE;Suède;RGPD et loi nationale;Google Cloud;Analytics;Intra EEE;France;À confirmer
+PT;Portugal;RGPD et loi 58/2019;Azure;Clients;Intra EEE;France;À confirmer
+GB;Royaume-Uni;UK GDPR et DPA;Azure;Clients et RH;Adéquation selon périmètre;France;À confirmer
+CH;Suisse;LPD;Azure;Clients;Adéquation selon périmètre;France;À confirmer
+US;États-Unis;Lois sectorielles et étatiques;AWS;Production;DPF si applicable sinon garanties;France;À confirmer
+CA;Canada;PIPEDA et lois provinciales;AWS;Clients;Adéquation limitée au périmètre PIPEDA;France;À confirmer
+JP;Japon;APPI;Google Cloud;Production et analytics;Adéquation selon périmètre;France;À confirmer
+KR;Corée du Sud;PIPA;Google Cloud;Production et analytics;Adéquation selon périmètre;France;À confirmer

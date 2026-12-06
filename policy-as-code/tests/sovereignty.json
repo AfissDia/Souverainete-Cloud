@@ -1,0 +1,13 @@
+{
+  "name": "eurotech-rd-storage",
+  "provider": "aws",
+  "region": "eu-west-3",
+  "classification": "C4",
+  "qualified_scope_verified": true,
+  "encrypted": true,
+  "public_access": false,
+  "admin_mfa": true,
+  "logging": true,
+  "backup": true,
+  "transfer_reviewed": true
+}

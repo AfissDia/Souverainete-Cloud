@@ -1,0 +1,9 @@
+Indicateur;Numérateur;Dénominateur;Cible;Sens;Unité
+Ressources conformes;228;250;95;MIN;%
+Souveraineté C4;30;30;100;MIN;%
+Chiffrement;240;250;100;MIN;%
+MFA administrateurs;48;50;100;MIN;%
+Journalisation;235;250;100;MIN;%
+Stockages sensibles publics;2;1;0;MAX;Nombre
+Transferts validés;18;20;100;MIN;%
+Filiales auditées;12;15;100;MIN;%

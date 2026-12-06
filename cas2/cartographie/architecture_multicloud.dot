@@ -1,0 +1,110 @@
+digraph EuroTech {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.4,
+        nodesep=0.5,
+        ranksep=0.7,
+        fontname="Arial",
+        labelloc=t,
+        fontsize=22,
+        label="EuroTech Corporation - Gouvernance Multi-Cloud\n15 pays - 4 fournisseurs - Modèle proposé"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#E8F1FA",
+        color="#345678",
+        fontname="Arial",
+        fontsize=11,
+        margin=0.18
+    ];
+
+    edge [fontname="Arial", fontsize=10, color="#526779"];
+
+    direction [
+        label="Direction EuroTech\nDSI / RSSI / DPO",
+        fillcolor="#DCFCE7"
+    ];
+
+    governance [
+        label="Gouvernance centralisée\nPolitiques / Risques / Conformité",
+        fillcolor="#DCFCE7"
+    ];
+
+    subgraph cluster_filiales {
+        label="15 filiales internationales";
+        style=rounded;
+        color="#60A5FA";
+
+        eu [label="Union européenne\n9 pays"];
+        europe [label="Europe hors UE\n2 pays"];
+        america [label="Amérique du Nord\n2 pays"];
+        asia [label="Asie\n2 pays"];
+
+        {rank=same; eu; europe; america; asia}
+    }
+
+    subgraph cluster_cloud {
+        label="Fournisseurs cloud approuvés";
+        style=rounded;
+        color="#2563EB";
+
+        aws [label="AWS\nProduction industrielle",
+             fillcolor="#FFEDD5"];
+
+        azure [label="Microsoft Azure\nClients / Identités",
+               fillcolor="#DBEAFE"];
+
+        gcp [label="Google Cloud\nAnalytics / IA",
+             fillcolor="#FCE8E6"];
+
+        temple [label="Cloud Temple - France\nR&D stratégique C4",
+                fillcolor="#DCFCE7"];
+
+        {rank=same; aws; azure; gcp; temple}
+    }
+
+    policy [
+        label="Policy-as-Code\nOPA / Rego / Conftest",
+        fillcolor="#F3E8FF"
+    ];
+
+    soc [label="SOC / SIEM central\nAudit continu"];
+    dashboard [label="Tableau de bord direction\nKPI / Alertes / Risques"];
+
+    direction -> governance;
+    governance -> policy [label="Règles"];
+
+    governance -> eu;
+    governance -> europe;
+    governance -> america;
+    governance -> asia;
+
+    eu -> aws;
+    eu -> azure;
+    eu -> temple;
+    europe -> azure;
+    america -> aws;
+    asia -> gcp;
+
+    governance -> temple [
+        label="Politique C4",
+        style=dashed,
+        color="#15803D"
+    ];
+
+    policy -> aws [style=dashed];
+    policy -> azure [style=dashed];
+    policy -> gcp [style=dashed];
+    policy -> temple [style=dashed];
+
+    aws -> soc [label="Logs"];
+    azure -> soc;
+    gcp -> soc;
+    temple -> soc;
+
+    soc -> dashboard;
+    dashboard -> direction [style=dashed, label="Pilotage"];
+}

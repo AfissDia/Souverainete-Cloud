@@ -1,0 +1,13 @@
+{
+  "name": "eurotech-unapproved-storage",
+  "provider": "unknown-cloud",
+  "region": "us-east-1",
+  "classification": "C4",
+  "qualified_scope_verified": false,
+  "encrypted": false,
+  "public_access": true,
+  "admin_mfa": false,
+  "logging": false,
+  "backup": false,
+  "transfer_reviewed": false
+}
