@@ -1,0 +1,9 @@
+Phase;Début semaine;Fin semaine;Périmètre;Applications;Responsable;Critère de validation
+P0;1;4;Audit et préparation;0;Chef de projet et DPO;Contrats et architecture validés
+V1;5;7;Identité sécurité et services techniques;9;RSSI et architecte cloud;Landing Zone IAM et supervision opérationnels
+V2;8;10;Administration et statistiques;9;Équipe applicative;Migration pilote et rollback validés
+V3;11;13;Référentiels citoyens;8;Équipe DBA;Intégrité et synchronisation validées
+V4;14;17;Fiscalité et reporting;16;Responsables métiers;Tests fonctionnels et tests de charge réussis
+V5;18;20;Paiements;7;Équipe paiement;Aucune transaction perdue ou dupliquée
+V6;21;22;Portails utilisateurs;6;Équipe Web;Tests de disponibilité et accessibilité réussis
+P7;23;26;Stabilisation et retrait AWS;0;DSI et RSSI;Recette finale et preuve de suppression

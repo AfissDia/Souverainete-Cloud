@@ -1,0 +1,12 @@
+ID;Contrôle;Critère;Responsable;Statut initial
+G01;Qualification;Périmètre SecNumCloud confirmé;DPO et RSSI;À vérifier
+G02;Disponibilité;Tests de charge et bascule réussis;Équipe cloud;À tester
+G03;Intégrité;Aucun écart inexpliqué;Équipe DBA;À tester
+G04;Paiements;Aucune transaction perdue ou dupliquée;Équipe paiement;À tester
+G05;Chiffrement;Données sensibles chiffrées;RSSI;À tester
+G06;IAM;MFA et moindre privilège vérifiés;Équipe IAM;À tester
+G07;Journalisation;Événements collectés dans le SIEM;SOC;À tester
+G08;PRA;RTO et RPO respectés;Équipe sauvegarde;À tester
+G09;Accessibilité;Exigences RGAA vérifiées;Équipe Web;À tester
+G10;Rollback;Retour arrière testé;Chef de projet;À tester
+G11;Validation métier;Accord du responsable applicatif;Direction métier;À obtenir

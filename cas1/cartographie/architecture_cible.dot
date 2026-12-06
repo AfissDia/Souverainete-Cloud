@@ -1,0 +1,137 @@
+digraph SovereignCloud {
+    graph [
+        rankdir=TB,
+        bgcolor="white",
+        pad=0.4,
+        nodesep=0.5,
+        ranksep=0.6,
+        fontname="Arial",
+        labelloc=t,
+        fontsize=22,
+        label="Administration fiscale - Architecture cible souveraine\nCloud Temple - Modèle proposé"
+    ];
+
+    node [
+        shape=box,
+        style="rounded,filled",
+        fillcolor="#E8F1FA",
+        color="#345678",
+        fontname="Arial",
+        fontsize=11,
+        margin=0.18
+    ];
+
+    edge [fontname="Arial", fontsize=10, color="#526779"];
+
+    users [label="Citoyens / Agents"];
+    admins [label="Administrateurs SI"];
+    banks [label="Partenaires bancaires"];
+    dns [label="DNS approuvé"];
+
+    subgraph cluster_france {
+        label="Cloud souverain - France\nPérimètre SecNumCloud à confirmer";
+        color="#15803D";
+        penwidth=2;
+        style=rounded;
+
+        subgraph cluster_prod {
+            label="Site principal - Production";
+            color="#2563EB";
+            style=rounded;
+
+            waf [label="WAF redondé\nModSecurity + OWASP CRS"];
+            lb [label="Load Balancer HA\nHAProxy"];
+
+            subgraph cluster_compute {
+                label="Réseaux applicatifs privés";
+                color="#60A5FA";
+                style=rounded;
+
+                app1 [label="Pool applicatif A\nVM / OpenShift"];
+                app2 [label="Pool applicatif B\nVM / OpenShift"];
+
+                {rank=same; app1; app2}
+            }
+
+            db [
+                label="PostgreSQL HA\nDonnées fiscales / citoyens",
+                fillcolor="#FDE68A"
+            ];
+
+            storage [
+                label="Stockage objet\nDocuments et archives",
+                fillcolor="#FDE68A"
+            ];
+
+            identity [
+                label="IAM / Keycloak\nMFA et RBAC",
+                fillcolor="#DCFCE7"
+            ];
+
+            keys [
+                label="HSM / OpenBao\nClés et secrets",
+                fillcolor="#DCFCE7"
+            ];
+
+            soc [
+                label="SIEM / SOC\nAudit et supervision",
+                fillcolor="#DCFCE7"
+            ];
+
+            backup [
+                label="Sauvegardes protégées",
+                fillcolor="#F3E8FF"
+            ];
+        }
+
+        subgraph cluster_dr {
+            label="Second site français - PRA";
+            color="#7C3AED";
+            style=rounded;
+
+            dr [label="Infrastructure de reprise"];
+            copies [
+                label="Copies de données\net sauvegardes",
+                fillcolor="#F3E8FF"
+            ];
+
+            copies -> dr [label="Restauration"];
+        }
+    }
+
+    users -> dns [label="DNS"];
+    users -> waf [label="HTTPS"];
+    waf -> lb;
+    lb -> app1;
+    lb -> app2;
+
+    app1 -> db [label="SQL/TLS"];
+    app2 -> db;
+    app1 -> storage;
+    app2 -> storage;
+
+    admins -> identity [label="MFA"];
+    identity -> app1 [style=dashed];
+    identity -> app2 [style=dashed];
+
+    app1 -> keys [style=dashed];
+    app2 -> keys [style=dashed];
+    app1 -> soc [label="Logs"];
+    app2 -> soc;
+
+    app1 -> banks [label="HTTPS"];
+
+    db -> backup;
+    storage -> backup;
+    backup -> copies [
+        label="Copie chiffrée",
+        color="#7C3AED",
+        penwidth=2
+    ];
+
+    db -> dr [
+        label="Réplication à dimensionner",
+        style=dashed,
+        color="#7C3AED"
+    ];
+}
