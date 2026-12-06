@@ -1,0 +1,10 @@
+﻿Indicateur;Numérateur;Dénominateur;Cible;Sens;Unité;Valeur;Statut
+Applications migrées;26;55;100;MIN;%;47.27;CIBLE NON ATTEINTE
+Disponibilité;9995;10000;99.9;MIN;%;99.95;OK
+Applications C4 migrées;19;44;100;MIN;%;43.18;CIBLE NON ATTEINTE
+Chiffrement;55;55;100;MIN;%;100.0;OK
+MFA administrateurs;20;20;100;MIN;%;100.0;OK
+Tests RTO RPO;18;20;100;MIN;%;90.0;CIBLE NON ATTEINTE
+Budget consommé;140000;312800;100;MAX;%;44.76;OK
+Collaborateurs formés;40;50;100;MIN;%;80.0;CIBLE NON ATTEINTE
+Transactions perdues ou dupliquées;0;1;0;MAX;Nombre;0;OK

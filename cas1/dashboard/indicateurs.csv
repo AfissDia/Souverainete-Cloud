@@ -1,0 +1,10 @@
+Indicateur;Numérateur;Dénominateur;Cible;Sens;Unité
+Applications migrées;26;55;100;MIN;%
+Disponibilité;9995;10000;99.9;MIN;%
+Applications C4 migrées;19;44;100;MIN;%
+Chiffrement;55;55;100;MIN;%
+MFA administrateurs;20;20;100;MIN;%
+Tests RTO RPO;18;20;100;MIN;%
+Budget consommé;140000;312800;100;MAX;%
+Collaborateurs formés;40;50;100;MIN;%
+Transactions perdues ou dupliquées;0;1;0;MAX;Nombre

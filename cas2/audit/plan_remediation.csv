@@ -1,0 +1,7 @@
+ID;Écart simulé;Quantité;Priorité;Action corrective;Responsable;Délai cible
+NC01;Stockages sensibles publics;2;Critique;Bloquer les accès publics et analyser les journaux;SOC Cloud Team;24 heures
+NC02;Comptes administrateurs sans MFA;2;Critique;Activer MFA et vérifier les accès;IAM Team;24 heures
+NC03;Ressources non chiffrées;10;Élevée;Activer le chiffrement et vérifier les données;Cloud Team;7 jours
+NC04;Ressources sans journalisation;15;Élevée;Activer et centraliser les journaux;SOC;7 jours
+NC05;Transferts non validés;2;Élevée;Suspendre si nécessaire et réaliser une analyse juridique;DPO;7 jours
+NC06;Filiales non auditées;3;Modérée;Planifier les audits restants;Audit interne;30 jours

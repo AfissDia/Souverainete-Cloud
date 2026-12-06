@@ -1,0 +1,17 @@
+ID;Contrôle;Preuve attendue;Fréquence;Responsable;Résultat initial
+CTRL01;Fournisseurs approuvés;Inventaire cloud;Mensuelle;DSI;À vérifier
+CTRL02;Classification des données;Inventaire et étiquettes;Mensuelle;Data Owner;À vérifier
+CTRL03;Souveraineté C4;Localisation et périmètre qualifié;Mensuelle;DPO RSSI;À vérifier
+CTRL04;Régions autorisées;Export des configurations;Quotidienne;Cloud Team;À vérifier
+CTRL05;Chiffrement;Configuration et politiques de clés;Quotidienne;RSSI;À vérifier
+CTRL06;Stockages publics;Rapport CSPM;Continue;SOC;À vérifier
+CTRL07;MFA administrateurs;Export IAM;Quotidienne;IAM Team;À vérifier
+CTRL08;Journalisation;Rapport de couverture SIEM;Quotidienne;SOC;À vérifier
+CTRL09;Sauvegardes;Rapports et tests de restauration;Mensuelle;Cloud Team;À vérifier
+CTRL10;Transferts internationaux;Registre et analyse juridique;Trimestrielle;DPO;À vérifier
+CTRL11;Sous-traitants;Liste et notifications contractuelles;Trimestrielle;DPO Achats;À vérifier
+CTRL12;Services IA et préversions;Inventaire des fonctionnalités;Mensuelle;RSSI DPO;À vérifier
+CTRL13;Réversibilité;Test export et documentation;Annuelle;Architecte Cloud;À vérifier
+CTRL14;Gestion des incidents;Tickets et procédures SOC;Mensuelle;SOC;À vérifier
+CTRL15;Segmentation IT OT;Règles réseau et tests;Trimestrielle;Équipe OT;À vérifier
+CTRL16;Gestion des exceptions;Registre des dérogations;Mensuelle;RSSI;À vérifier
