@@ -7,13 +7,13 @@ AUD05;AWS Customer Agreement;1.6;Modification des SLA;Garanties contractuelles s
 AUD06;AWS Customer Agreement;2.3;Responsabilité du client;Le client doit sécuriser ses configurations et données;R06 R13;Renforcer les contrôles techniques;Pré-analyse
 AUD07;AWS Customer Agreement;3.1;Tarification;Évolution possible des frais;R07;Suivre les coûts et engagements;Pré-analyse
 AUD08;AWS Customer Agreement;5.3;Fin du contrat;Récupération des données soumise à conditions;R03 R05;Exporter avant résiliation;Pré-analyse
-AUD09;AWS GDPR DPA;À confirmer;Instructions de traitement;Encadrement contractuel du traitement;R02;Vérifier les clauses complètes;À vérifier
-AUD10;AWS GDPR DPA;À confirmer;Sous-traitance;Chaîne de sous-traitance à examiner;R15;Contrôler la liste des sous-traitants;À vérifier
-AUD11;AWS GDPR DPA;À confirmer;Violation de données;Modalités de notification à vérifier;R16;Formaliser une procédure incident;À vérifier
-AUD12;AWS GDPR DPA;À confirmer;Droits d'audit;Modalités et preuves à examiner;R06;Collecter les rapports de conformité;À vérifier
-AUD13;AWS GDPR DPA;À confirmer;Transferts internationaux;Garanties et mécanismes de transfert à examiner;R02;Réaliser une TIA si nécessaire;À vérifier
+AUD09;AWS GDPR DPA;2;Instructions de traitement;Traitement selon les instructions documentées;R02;Documenter les traitements et configurations;Clause vérifiée
+AUD10;AWS GDPR DPA;6.1 et 6.2;Sous-traitance;Information préalable de 30 jours et responsabilité AWS;R15;Surveiller les nouveaux sous-traitants;Clause vérifiée
+AUD11;AWS GDPR DPA;9.1 à 9.5;Violation de données;Notification sans retard injustifié selon périmètre contractuel;R16;Formaliser la procédure de notification;Clause vérifiée
+AUD12;AWS GDPR DPA;10 et 11;Droits d'audit;Audits externes et accès conditionnel aux rapports;R06;Collecter les rapports et preuves de conformité;Clause vérifiée
+AUD13;AWS GDPR DPA;12.1 à 12.3;Transferts internationaux;Choix des régions avec exceptions et mécanismes de transfert;R01 R02;Documenter les transferts et réaliser une TIA si nécessaire;Clause vérifiée
 AUD14;AWS Supplementary DPA;1.1;Demandes gouvernementales;Efforts raisonnables pour rediriger la demande vers le client;R01 R15;Formaliser une procédure de réponse aux demandes;Clause vérifiée
-AUD15;AWS GDPR DPA;À confirmer;Suppression des données;Conditions de restitution et suppression à examiner;R03;Exiger des preuves de suppression;À vérifier
+AUD15;AWS GDPR DPA;14;Restitution et suppression;Retour ou suppression via Service Controls sous conditions;R03 R05;Tester les exports et planifier la fermeture des comptes;Clause vérifiée
 AUD16;AWS SLA;Selon service;Disponibilité;Engagements propres à chaque service;R04 R10;Comparer aux exigences métiers;À vérifier
 AUD17;AWS Supplementary DPA;1.2(a);Notification;Notification rapide si légalement autorisée;R01;Prévoir une procédure de notification au DPO;Clause vérifiée
 AUD18;AWS Supplementary DPA;1.2(b);Contestation;Contestation des demandes excessives ou inappropriées;R01;Maintenir une analyse juridique des risques;Clause vérifiée
@@ -21,3 +21,9 @@ AUD19;AWS Supplementary DPA;1.3;Minimisation de la divulgation;Communication lim
 AUD20;AWS Supplementary DPA;2;Droits des personnes;Maintien des droits prévus par la réglementation applicable;R02;Documenter les procédures relatives aux droits RGPD;Clause vérifiée
 AUD21;AWS Supplementary DPA;3;Évolution législative;Notification des changements législatifs défavorables concernés;R01 R03;Prévoir suspension des transferts ou résiliation;Clause vérifiée
 AUD22;AWS Supplementary DPA;4;Hiérarchie contractuelle;Primauté de l'addendum en cas de conflit avec le DPA;R15;Analyser conjointement les documents contractuels;Clause vérifiée
+AUD23;AWS GDPR DPA;1.1;Rôles RGPD;AWS agit comme sous-traitant dans le périmètre du DPA;R02;Identifier les rôles pour chaque traitement;Clause vérifiée
+AUD24;AWS GDPR DPA;3 et 4;Confidentialité;Accès encadrés avec exceptions légales et opérationnelles;R01 R15;Contrôler les accès et les garanties contractuelles;Clause vérifiée
+AUD25;AWS GDPR DPA;5 et 8;Responsabilité partagée;Mesures de sécurité AWS et responsabilité de configuration client;R06 R09 R13;Appliquer chiffrement MFA et contrôles automatisés;Clause vérifiée
+AUD26;AWS GDPR DPA;7;Droits des personnes;Assistance via les fonctionnalités des services;R02;Formaliser les demandes relatives aux droits RGPD;Clause vérifiée
+AUD27;AWS GDPR DPA;16;Hiérarchie contractuelle;Articulation entre contrat DPA Service Terms et SCC;R15;Vérifier les conditions propres aux services;Clause vérifiée
+AUD28;AWS GDPR DPA;Annexe 1;Normes de sécurité;Contrôles logiques physiques et continuité AWS;R06 R09 R12;Vérifier les preuves et périmètres applicables;Clause vérifiée
