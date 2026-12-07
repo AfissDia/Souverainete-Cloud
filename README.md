@@ -1,41 +1,158 @@
-# Projet 8 - Souveraineté cloud
+# Souveraineté Cloud - Gouvernance et conformité
 
-Projet académique de gouvernance et conformité cloud, La Plateforme_, décembre 2026. Deux organisations fictives, une étude documentaire et un prototype de contrôles automatisés.
+Projet académique en cybersécurité - La Plateforme_ | Décembre 2026
 
-## Cas 1 - Administration fiscale
+## Contexte
 
-- 15 documents sources contrôlés par SHA-256.
-- 55 applications, 8 domaines, 15 catégories de flux, 11 catégories d'accès.
-- 18 risques évalués et 28 points d'audit AWS (19 clauses examinées, 8 pré-analyses, 1 SLA à vérifier).
-- Cible préférentielle : Cloud Temple sous conditions ; alternative OVHcloud.
-- Six vagues sur 26 semaines ; budget de migration 312 800 € HT ; TCO 36 mois 1 746 800 € HT contre 1 224 000 € pour AWS.
+Ce projet porte sur les enjeux de sécurité, de gouvernance et de
+souveraineté des environnements cloud.
+
+L'étude s'appuie sur deux cas d'entreprise fictifs :
+
+- Migration d'une administration fiscale vers un cloud souverain.
+- Mise en place d'une gouvernance multi-cloud pour un groupe international.
+
+## Objectifs
+
+- Analyser les risques techniques, juridiques et organisationnels.
+- Étudier les engagements contractuels des fournisseurs cloud.
+- Cartographier les données, les flux et les accès.
+- Concevoir une architecture respectant les exigences de souveraineté.
+- Automatiser les contrôles de conformité avec OPA, Rego et Conftest.
+
+## Cas 1 - Migration vers un cloud souverain
+
+L'administration étudiée dispose de 55 applications hébergées sur AWS,
+avec une région principale à Paris et un site de secours à Francfort.
+
+### Travaux réalisés
+
+- Inventaire automatisé et classification des 55 applications.
+- Cartographie des flux, des données et des accès.
+- Analyse contractuelle AWS et étude du risque extraterritorial.
+- Évaluation de 18 risques et définition des mesures de protection.
+- Comparaison multicritère des fournisseurs cloud.
+- Conception d'une architecture cible souveraine.
+- Estimation du budget et du TCO sur trois ans.
+- Planification de la migration en six vagues.
+
+### Architecture existante
 
 ![Architecture AWS](cas1/cartographie/architecture_aws.png)
 
+### Architecture cible
+
 ![Architecture cible](cas1/cartographie/architecture_cible.png)
 
-## Cas 2 - EuroTech Corporation
+### Stratégie de migration
 
-- 15 pays, 4 fournisseurs, 10 politiques Rego.
-- 19 points d'audit Microsoft, 16 contrôles opérationnels et 6 actions de remédiation.
-- 11/11 scénarios de conformité réussis sur les configurations JSON de test.
-- Budget annuel indicatif : 148 350 € HT.
+Cloud Temple constitue la solution préférentielle de l'étude,
+sous réserve de la validation du périmètre qualifié et des conditions
+techniques et commerciales. OVHcloud représente une alternative.
+
+| Indicateur | Résultat |
+|---|---:|
+| Applications | 55 |
+| Risques évalués | 18 |
+| Points d'audit AWS | 28 |
+| Vagues de migration | 6 |
+| Durée prévisionnelle | 26 semaines |
+| Budget de migration estimé | 312 800 € HT |
+| TCO sur trois ans estimé | 1 746 800 € HT |
+
+## Cas 2 - Gouvernance multi-cloud
+
+EuroTech Corporation est un groupe industriel fictif présent
+dans 15 pays et utilisant quatre fournisseurs cloud :
+
+- AWS
+- Microsoft Azure
+- Google Cloud
+- Cloud Temple
+
+### Travaux réalisés
+
+- Cartographie des exigences réglementaires internationales.
+- Définition d'une politique commune de gouvernance cloud.
+- Analyse contractuelle du DPA Microsoft.
+- Développement de contrôles automatisés de conformité.
+- Élaboration d'une grille d'audit opérationnel.
+- Mise en place d'indicateurs de pilotage et d'un plan de remédiation.
+
+### Architecture multi-cloud
 
 ![Architecture multi-cloud](cas2/cartographie/architecture_multicloud.png)
 
-## Organisation
+## Policy-as-Code
 
-- `cas1/` : inventaire, cartographies, risques, audit, comparatif, budget, migration et dashboard.
-- `cas2/` : gouvernance, cartographies, audit, budget et dashboard.
-- `policy-as-code/` : politiques Rego, configurations et tests.
-- `scripts/` : automatisation Python.
-- `sources/` : registre et empreintes ; originaux conservés localement.
-- `livrables/` : rapports PDF ; `soutenance/` : présentations et discours.
+Les politiques de sécurité sont traduites en règles Rego
+et exécutées avec Conftest sur des configurations JSON.
 
-## Reproduction
+Les contrôles portent notamment sur :
 
-Voir [PROCEDURE.md](PROCEDURE.md), [GLOSSAIRE.md](GLOSSAIRE.md) et [SOURCES.md](SOURCES.md).
+- Les fournisseurs et régions autorisés.
+- La classification et la souveraineté des données.
+- Le chiffrement.
+- L'exposition publique des ressources.
+- L'authentification multifacteur.
+- La journalisation et les sauvegardes.
+- La validation des transferts internationaux.
 
-## Limites
+### Exécution des tests
 
-Les architectures, coûts, scores fournisseurs et KPI sont des hypothèses. Les tests portent sur un prototype, non sur des ressources cloud réelles. Les qualifications exactes, devis, SLA, contrats de services et législations locales sont à confirmer. La répartition nominative des contributions doit être renseignée par l'équipe avant publication. Ne pas publier les documents contractuels originaux ni les informations personnelles.
+    opa check --strict policy-as-code/policies/
+    python3 scripts/test_compliance.py
+
+### Résultats
+
+- 10 règles de conformité.
+- 11 scénarios de test.
+- 11 tests réussis.
+
+![Tests de conformité](captures/21-validation-tests-compliance.png)
+
+## Technologies et référentiels
+
+| Domaine | Technologies et références |
+|---|---|
+| Cloud | AWS, Azure, Google Cloud, Cloud Temple |
+| Conformité | RGPD, SecNumCloud, CLOUD Act, RGAA |
+| Automatisation | Python, Bash |
+| Policy-as-Code | OPA, Rego, Conftest |
+| Architecture | Graphviz |
+| Intégrité documentaire | SHA-256 |
+| Versionnement | Git, GitHub |
+
+## Organisation du dépôt
+
+    .
+    ├── cas1/           # Migration cloud souveraine
+    ├── cas2/           # Gouvernance multi-cloud
+    ├── policy-as-code/ # Politiques et tests de conformité
+    ├── scripts/       # Scripts d'automatisation
+    ├── captures/      # Résultats et preuves techniques
+    ├── sources/       # Références et empreintes
+    └── livrables/     # Rapports et documentation
+
+## Documentation
+
+- [Procédure de reproduction](PROCEDURE.md)
+- [Glossaire technique](GLOSSAIRE.md)
+- [Références documentaires](SOURCES.md)
+- [Rapports et livrables](livrables/)
+
+## Périmètre de l'étude
+
+Les architectures, budgets et indicateurs reposent sur des scénarios
+fictifs. Les contrôles automatisés ont été testés localement sur
+des configurations JSON, sans déploiement d'infrastructure cloud.
+
+L'audit porte sur les engagements documentaires des fournisseurs.
+Certaines dispositions contractuelles et garanties de service
+restent à approfondir.
+
+## Auteur
+
+Mouhamadou Afiss DIA
+
+Projet académique réalisé en équipe.

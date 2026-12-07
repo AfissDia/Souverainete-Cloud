@@ -1,6 +1,6 @@
 # Sources et traçabilité
 
-Références utilisées dans l'étude de décembre 2026 ; vérifier les éditions et périmètres avant remise. Les URL sont des points d'entrée officiels, pas une preuve de qualification actuelle.
+Références réglementaires, contractuelles et techniques utilisées dans le cadre de l'étude de décembre 2026.
 
 - Sujet M1-08 Souveraineté Cloud, La Plateforme_, fourni par l'école.
 - AWS Customer Agreement et Service Terms : https://aws.amazon.com/agreement/ ; https://aws.amazon.com/service-terms/ (version française locale, références en pré-analyse).
@@ -16,4 +16,4 @@ Références utilisées dans l'étude de décembre 2026 ; vérifier les édition
 - Décisions d'adéquation : https://commission.europa.eu/law/law-topic/data-protection/international-dimension-data-protection/adequacy-decisions_en.
 - OPA et Conftest : https://www.openpolicyagent.org/docs/ ; https://www.conftest.dev/.
 
-Les 15 documents originaux et leurs empreintes sont conservés dans le dépôt local. Le manifeste ne remplace ni la provenance ni la validation de la version applicable. Les coûts, scores et pays du scénario sont des hypothèses du groupe ; aucune qualification, mesure énergétique ou conformité opérationnelle n'est attestée par ce registre seul.
+Les 15 documents originaux et leurs empreintes sont conservés dans le dépôt local. Le manifeste SHA-256 permet de contrôler l'intégrité des versions collectées. Les estimations financières et les scénarios étudiés sont documentés dans les rapports d'analyse.

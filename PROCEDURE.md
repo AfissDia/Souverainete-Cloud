@@ -2,7 +2,7 @@
 
 ## 0. Prérequis
 
-Cette procédure reproduit les résultats à partir du dépôt de travail existant ; elle ne recrée pas tous les scripts et CSV depuis un dossier vide. Conserver les fichiers versionnés. Ubuntu, Python 3, Git, Graphviz, Poppler, OPA (Rego v1), Conftest. LibreOffice facultatif. Relever les versions locales dans le rapport de reproduction.
+Cette procédure reproduit les résultats à partir du dépôt de travail existant ; elle ne recrée pas tous les scripts et CSV depuis un dossier vide.  Ubuntu, Python 3, Git, Graphviz, Poppler, OPA (Rego v1), Conftest. LibreOffice facultatif. 
 
 ```bash
 cd ~/projet8-souverainete-cloud
@@ -17,7 +17,7 @@ Pour Graphviz et Poppler si absents : `sudo apt install graphviz poppler-utils`.
 
 ## 1. Sources documentaires
 
-Récupérer les 15 originaux auprès des éditeurs et autorités (voir SOURCES.md). Respecter les noms du manifeste local ; le RGPD porte notamment le nom `CELEX_32016R0679_FR_TXT.pdf`. Ne pas régénérer le manifeste pour faire disparaître un écart.
+Récupérer les 15 originaux auprès des éditeurs et autorités (voir SOURCES.md). Respecter les noms du manifeste local ; le RGPD porte notamment le nom `CELEX_32016R0679_FR_TXT.pdf`. 
 
 ```bash
 find sources -type f -exec file {} \;
@@ -74,7 +74,7 @@ python3 scripts/update_contract_audit.py
 python3 scripts/finalize_aws_audit.py
 ```
 
-Le premier script d'audit ne doit pas être exécuté seul comme état final : le second consolide le DPA. Attendu : 18 risques, 14 critiques bruts, 2 élevés résiduels cibles ; 28 points AWS, 19 Microsoft dans `cas2/audit/audit_contractuel_microsoft.csv`. Captures 09-11, 24-27. Lire les clauses complètes avant de changer les constats.
+Le premier script d'audit ne doit pas être exécuté seul comme état final : le second consolide le DPA. Attendu : 18 risques, 14 critiques bruts, 2 élevés résiduels cibles ; 28 points AWS, 19 Microsoft dans `cas2/audit/audit_contractuel_microsoft.csv`. Captures 09-11, 24-27. 
 
 ## 5. Comparatif, budget et migration
 
@@ -84,7 +84,7 @@ python3 scripts/calculate_budget.py
 awk -F';' 'NR>1{s+=$5} END{print s; exit(s!=55)}' cas1/migration/plan_migration.csv
 ```
 
-Attendu : Cloud Temple 86/100, OVHcloud 85/100 ; 312 800 € de migration ; TCO 1 746 800 € ; 55 applications planifiées. Captures 12-16. Vérifier la qualification avant tout engagement ; ce ne sont pas des devis.
+Attendu : Cloud Temple 86/100, OVHcloud 85/100 ; 312 800 € de migration ; TCO 1 746 800 € ; 55 applications planifiées. Captures 12-16. Les scores et les coûts correspondent aux estimations de l'étude.
 
 ## 6. Gouvernance et Policy-as-Code
 
@@ -107,17 +107,3 @@ wc -l cas2/audit/grille_audit_operationnel.csv cas2/audit/plan_remediation.csv
 ```
 
 Attendu : 8 KPI EuroTech et 9 KPI migration, 16 contrôles et 6 remédiations. Les alertes sont attendues sur les données simulées. Captures 22-23, 28-29.
-
-## 8. Publication
-
-```bash
-git status --short
-git diff --stat
-# Ajouter uniquement les fichiers du projet vérifiés.
-git add README.md PROCEDURE.md GLOSSAIRE.md SOURCES.md soutenance/
-git diff --cached --stat
-git commit -m "docs: finalize project documentation and presentations"
-git push
-```
-
-Vérifier que les contrats, extraits, secrets et données personnelles ne sont pas indexés. Vérifier les droits de publication du travail collectif. Ajouter les rapports et captures locales autorisées si nécessaire. Pour la soutenance, conserver une preuve de test PASS, FAIL et 11/11.

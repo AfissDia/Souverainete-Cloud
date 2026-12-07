@@ -1,3 +1,25 @@
-
-# Extraits des documents originaux
+# Documents sources
+sources/**/*.pdf
+sources/**/*.docx
+sources/**/*.xlsx
+sources/**/*.xls
+sources/**/*.ods
+sources/**/*.html
 sources/extraits/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Configuration locale
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Fichiers temporaires
+*.tmp
+*.swp
+*~
