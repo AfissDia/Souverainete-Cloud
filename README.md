@@ -1,5 +1,13 @@
 # Souveraineté Cloud - Gouvernance et conformité
 
+![AWS](https://img.shields.io/badge/Cloud-AWS-FF9900)
+![Azure](https://img.shields.io/badge/Cloud-Azure-0078D4)
+![OPA](https://img.shields.io/badge/OPA-Policy_as_Code-7D9199)
+![Rego](https://img.shields.io/badge/Rego-Policies-purple)
+![Conftest](https://img.shields.io/badge/Conftest-Compliance-green)
+![GRC](https://img.shields.io/badge/Security-GRC-blue)
+![SecNumCloud](https://img.shields.io/badge/SecNumCloud-Etude_de_migration-003399)
+
 Projet académique en cybersécurité - La Plateforme_ | Décembre 2026
 
 ## Contexte
